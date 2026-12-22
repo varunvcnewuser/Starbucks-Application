@@ -22,14 +22,14 @@ pipeline {
         }
         stage("Build Docker Image") {
             steps {
-                sh "docker build -t starbucks ."
+                sh "docker build -t Starbucks-Application ."
             }
         }
         stage("Tag & Push to DockerHub") {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker') {
-                        sh "docker tag starbucks varun121996/Starbucks-Application:latest"
+                        sh "docker tag Starbucks-Application varun121996/Starbucks-Application:latest"
                         sh "docker push varun121996/Starbucks-Application:latest"
                     }
                 }
